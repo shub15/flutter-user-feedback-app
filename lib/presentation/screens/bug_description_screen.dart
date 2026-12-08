@@ -92,34 +92,22 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
     return FlowScaffold(
       topBar: FlowTopBar(
         onBack: () => Navigator.of(context).pop(),
-        center: _ReportPill(owner: owner),
         trailing: owner == null
             ? null
             : OwnerAvatar(owner: owner, size: 36, showBorder: false),
       ),
       step: 2,
-      stepLabel: 'Bug description',
+      stepLabel: 'Bug',
       title: 'What went wrong?',
-      subtitle:
-          'Give the issue a short title and describe what happened. '
-          'Specific details help us fix it faster.',
+      subtitle: 'A short title and clear steps.',
       bottom: PrimaryButton(
-        label: 'Next: add media',
+        label: 'Next',
         icon: Icons.arrow_forward_rounded,
         onPressed: _continue,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            'QUICK START',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.muted,
-              fontSize: 10,
-              letterSpacing: 1.2,
-            ),
-          ),
-          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -142,8 +130,8 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                     children: <Widget>[
                       AppTextField(
                         controller: _titleController,
-                        label: 'ISSUE TITLE',
-                        hint: 'A short summary of the problem',
+                        label: 'TITLE',
+                        hint: 'Short summary',
                         prefixIcon: Icons.bolt_outlined,
                         textCapitalization: TextCapitalization.sentences,
                         textInputAction: TextInputAction.next,
@@ -158,48 +146,14 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                       const SizedBox(height: 20),
                       AppTextField(
                         controller: _descriptionController,
-                        label: 'WHAT HAPPENED?',
-                        hint:
-                            'Walk us through it — what you did, what you expected, '
-                            'and what actually happened.',
+                        label: 'DESCRIPTION',
+                        hint: 'What happened, and what did you expect?',
                         prefixIcon: Icons.notes_rounded,
                         textCapitalization: TextCapitalization.sentences,
                         textInputAction: TextInputAction.newline,
-                        maxLines: 7,
+                        maxLines: 6,
                         maxLength: 1200,
                         validator: Validators.description,
-                      ),
-                      const SizedBox(height: 4),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFFBEB),
-                          borderRadius: BorderRadius.circular(13),
-                          border: Border.all(color: const Color(0xFFFDE68A)),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            const Icon(
-                              Icons.lightbulb_outline_rounded,
-                              size: 16,
-                              color: Color(0xFFB45309),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                'Pro tip: include the exact steps that led to the '
-                                'issue and whether it happens every time.',
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      fontSize: 11.5,
-                                      color: const Color(0xFF92400E),
-                                      height: 1.45,
-                                    ),
-                              ),
-                            ),
-                          ],
-                        ),
                       ),
                     ],
                   ),
@@ -246,7 +200,7 @@ class _SuggestionChip extends StatelessWidget {
             curve: Curves.easeOut,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             decoration: BoxDecoration(
-              color: selected ? const Color(0xFFEEF0FF) : Colors.white,
+              color: selected ? AppColors.primarySoft : Colors.white,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: selected ? AppColors.primary : AppColors.border,
@@ -277,44 +231,6 @@ class _SuggestionChip extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _ReportPill extends StatelessWidget {
-  const _ReportPill({this.owner});
-
-  final Owner? owner;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          const Icon(
-            Icons.edit_note_rounded,
-            size: 13,
-            color: AppColors.primary,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'New report',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.inkSoft,
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
-            ),
-          ),
-        ],
       ),
     );
   }

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_colors.dart';
 
-/// Primary call-to-action with a subtle press animation and gradient surface.
+/// Primary call-to-action with a subtle press animation.
 class PrimaryButton extends StatefulWidget {
   const PrimaryButton({
     super.key,
@@ -12,8 +12,7 @@ class PrimaryButton extends StatefulWidget {
     this.isLoading = false,
     this.loadingLabel,
     this.expand = true,
-    this.gradient = AppColors.primaryGradient,
-    this.height = 58,
+    this.height = 56,
   });
 
   final String label;
@@ -22,7 +21,6 @@ class PrimaryButton extends StatefulWidget {
   final bool isLoading;
   final String? loadingLabel;
   final bool expand;
-  final Gradient gradient;
   final double height;
 
   @override
@@ -41,10 +39,10 @@ class _PrimaryButtonState extends State<PrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
-    final BorderRadius radius = BorderRadius.circular(18);
+    final BorderRadius radius = BorderRadius.circular(16);
 
     final Widget button = AnimatedScale(
-      scale: _pressed ? 0.975 : 1,
+      scale: _pressed ? 0.98 : 1,
       duration: const Duration(milliseconds: 140),
       curve: Curves.easeOut,
       child: AnimatedOpacity(
@@ -54,15 +52,8 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           height: widget.height,
           width: widget.expand ? double.infinity : null,
           decoration: BoxDecoration(
-            gradient: widget.gradient,
+            color: AppColors.primary,
             borderRadius: radius,
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.28),
-                blurRadius: 24,
-                offset: const Offset(0, 12),
-              ),
-            ],
           ),
           child: ClipRRect(
             borderRadius: radius,

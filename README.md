@@ -10,8 +10,8 @@ The app walks the device owner through a short, animated flow:
 2. **User Details** — the respondent's name, email and contact number.
 3. **Bug Description** — a short issue title plus a detailed description.
 4. **Media Collection** — up to six screenshots, photos or short videos.
-5. **Thank You** — a celebratory confirmation that returns to step 2 after a
-   four-second countdown.
+5. **Thank You** — a confirmation that returns to step 2 after a four-second
+   countdown.
 
 The owner can export all feedback collected on the device to a CSV in the
 public **Downloads** folder, but only after biometric or device-credential

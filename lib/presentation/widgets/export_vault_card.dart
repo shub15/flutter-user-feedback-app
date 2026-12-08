@@ -20,37 +20,25 @@ class ExportVaultCard extends StatelessWidget {
     final String reports = count == 1 ? '1 report' : '$count reports';
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 16, 14, 16),
+      padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[Color(0xFFEEF0FF), Color(0xFFF8F7FF)],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFDFE2FF)),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: <Widget>[
           Container(
-            width: 44,
-            height: 44,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFE4E6FF)),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.folder_copy_rounded,
               color: AppColors.primary,
-              size: 21,
+              size: 20,
             ),
           ),
           const SizedBox(width: 12),
@@ -59,17 +47,15 @@ class ExportVaultCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Feedback vault',
+                  'Saved reports',
                   style: text.titleSmall?.copyWith(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 2),
                 Text(
-                  count == 0
-                      ? 'Nothing collected yet'
-                      : '$reports · downloads require biometrics',
+                  count == 0 ? 'Nothing yet' : reports,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: text.bodySmall?.copyWith(
@@ -86,9 +72,9 @@ class ExportVaultCard extends StatelessWidget {
             icon: Icons.ios_share_rounded,
             onPressed: count == 0 ? null : onExport,
             height: 40,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.fieldFill,
             foregroundColor: AppColors.primary,
-            borderColor: const Color(0xFFDDE0FF),
+            borderColor: AppColors.border,
           ),
         ],
       ),

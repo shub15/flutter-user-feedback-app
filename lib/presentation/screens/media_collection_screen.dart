@@ -70,37 +70,27 @@ class _MediaCollectionScreenState extends State<MediaCollectionScreen> {
                 style: Theme.of(context).textTheme.headlineSmall
                     ?.copyWith(fontSize: 21),
               ),
-              const SizedBox(height: 5),
-              Text(
-                'Screenshots and recordings are copied to Downloads after '
-                'the report is submitted.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
               const SizedBox(height: 16),
               _SourceOption(
                 icon: Icons.photo_library_outlined,
-                title: 'Photos from library',
-                subtitle: 'Choose one or more screenshots',
+                title: 'Photos',
                 onTap: () => Navigator.of(context).pop(_MediaAction.photos),
               ),
               _SourceOption(
                 icon: Icons.camera_alt_outlined,
                 title: 'Take a photo',
-                subtitle: 'Capture the issue as it happens',
                 onTap: () =>
                     Navigator.of(context).pop(_MediaAction.cameraPhoto),
               ),
               _SourceOption(
                 icon: Icons.video_library_outlined,
                 title: 'Choose a video',
-                subtitle: 'Pick a screen recording (up to 2 minutes)',
                 onTap: () =>
                     Navigator.of(context).pop(_MediaAction.galleryVideo),
               ),
               _SourceOption(
                 icon: Icons.videocam_outlined,
                 title: 'Record a video',
-                subtitle: 'Film the issue on camera',
                 onTap: () =>
                     Navigator.of(context).pop(_MediaAction.cameraVideo),
               ),
@@ -279,47 +269,32 @@ class _MediaCollectionScreenState extends State<MediaCollectionScreen> {
               onBack: state.isSubmitting
                   ? null
                   : () => Navigator.of(context).pop(),
-              center: _MediaCountPill(count: media.length, max: state.maxMedia),
               trailing: owner == null
                   ? null
                   : OwnerAvatar(owner: owner, size: 36, showBorder: false),
             ),
             step: 3,
-            stepLabel: 'Media collection',
-            title: 'Show us what you saw.',
-            subtitle:
-                'Attach screenshots or a short screen recording. '
-                'You can skip this step if there’s nothing to add.',
+            stepLabel: media.isEmpty
+                ? 'Media'
+                : '${media.length} of ${state.maxMedia} files',
+            title: 'Add media',
+            subtitle: 'Optional screenshots or a short video.',
             bottom: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 PrimaryButton(
-                  label: 'Submit feedback',
+                  label: 'Submit',
                   icon: Icons.send_rounded,
                   isLoading: state.isSubmitting,
-                  loadingLabel: 'Saving securely…',
+                  loadingLabel: 'Saving…',
                   onPressed: owner == null ? null : () => _submit(owner),
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    const Icon(
-                      Icons.folder_outlined,
-                      size: 13,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        'Media is saved to Downloads/UserFeedback · '
-                        'reports are stored on-device',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(fontSize: 10.5, color: AppColors.muted),
-                      ),
-                    ),
-                  ],
+                Text(
+                  'Saved to this device.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontSize: 11, color: AppColors.muted),
                 ),
               ],
             ),
@@ -375,10 +350,7 @@ class _MediaCollectionScreenState extends State<MediaCollectionScreen> {
                                   ),
                               itemBuilder: (BuildContext context, int index) {
                                 if (index >= media.length) {
-                                  return _AddMoreTile(
-                                    onTap: _openSourceSheet,
-                                    remaining: state.maxMedia - media.length,
-                                  );
+                                  return _AddMoreTile(onTap: _openSourceSheet);
                                 }
                                 final PendingMedia item = media[index];
                                 return MediaThumbnail(
@@ -398,25 +370,6 @@ class _MediaCollectionScreenState extends State<MediaCollectionScreen> {
                 ),
                 const SizedBox(height: 18),
                 _ReportSummary(draft: draft),
-                const SizedBox(height: 14),
-                Row(
-                  children: <Widget>[
-                    const Icon(
-                      Icons.info_outline_rounded,
-                      size: 15,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Attachments are kept on this device until you '
-                        'export them as part of the CSV.',
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(fontSize: 11.5),
-                      ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 8),
               ],
             ),
@@ -427,49 +380,10 @@ class _MediaCollectionScreenState extends State<MediaCollectionScreen> {
   }
 }
 
-class _MediaCountPill extends StatelessWidget {
-  const _MediaCountPill({required this.count, required this.max});
-
-  final int count;
-  final int max;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          const Icon(
-            Icons.attachment_rounded,
-            size: 13,
-            color: AppColors.primary,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            '$count / $max files',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.inkSoft,
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _AddMoreTile extends StatelessWidget {
-  const _AddMoreTile({required this.onTap, required this.remaining});
+  const _AddMoreTile({required this.onTap});
 
   final VoidCallback onTap;
-  final int remaining;
 
   @override
   Widget build(BuildContext context) {
@@ -483,9 +397,9 @@ class _AddMoreTile extends StatelessWidget {
           onTap: onTap,
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.65),
+              color: AppColors.fieldFill,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFDCE0EC)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -494,7 +408,7 @@ class _AddMoreTile extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEEF0FF),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
@@ -508,18 +422,9 @@ class _AddMoreTile extends StatelessWidget {
                   'Add more',
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.inkSoft,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '$remaining slots left',
-                  style: const TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 9.5,
-                    color: AppColors.muted,
                   ),
                 ),
               ],
@@ -539,105 +444,58 @@ class _ReportSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextTheme text = Theme.of(context).textTheme;
+    final String name = draft.userName.isEmpty ? 'Unknown' : draft.userName;
+    final String issue = draft.issueTitle.isEmpty
+        ? 'No title'
+        : draft.issueTitle;
 
     return AppCard(
-      padding: const EdgeInsets.all(15),
-      borderRadius: 18,
-      boxShadow: const <BoxShadow>[],
+      padding: const EdgeInsets.all(14),
+      borderRadius: 16,
+      color: AppColors.surface,
       borderColor: AppColors.border,
-      color: Colors.white.withValues(alpha: 0.72),
-      child: Column(
+      child: Row(
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFEEF0FF),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: const Icon(
-                  Icons.person_outline_rounded,
-                  size: 16,
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      'REPORTING AS',
-                      style: text.labelSmall?.copyWith(
-                        fontSize: 8.5,
-                        letterSpacing: 0.9,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      draft.userName.isEmpty
-                          ? 'Respondent details missing'
-                          : '${draft.userName} · ${draft.userEmail}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.inkSoft,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(
+              Icons.receipt_long_outlined,
+              size: 17,
+              color: AppColors.primary,
+            ),
           ),
-          const Divider(height: 18),
-          Row(
-            children: <Widget>[
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
-                  borderRadius: BorderRadius.circular(9),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall?.copyWith(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
                 ),
-                child: const Icon(
-                  Icons.bug_report_outlined,
-                  size: 16,
-                  color: Color(0xFFC2410C),
+                const SizedBox(height: 2),
+                Text(
+                  issue,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall?.copyWith(
+                    fontSize: 11.5,
+                    color: AppColors.muted,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      'ISSUE',
-                      style: text.labelSmall?.copyWith(
-                        fontSize: 8.5,
-                        letterSpacing: 0.9,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      draft.issueTitle.isEmpty
-                          ? 'No issue title yet'
-                          : draft.issueTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.inkSoft,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -649,13 +507,11 @@ class _SourceOption extends StatelessWidget {
   const _SourceOption({
     required this.icon,
     required this.title,
-    required this.subtitle,
     required this.onTap,
   });
 
   final IconData icon;
   final String title;
-  final String subtitle;
   final VoidCallback onTap;
 
   @override
@@ -664,48 +520,33 @@ class _SourceOption extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
         color: AppColors.fieldFill,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: <Widget>[
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    color: AppColors.primarySoft,
+                    borderRadius: BorderRadius.circular(11),
                   ),
-                  child: Icon(icon, size: 20, color: AppColors.primary),
+                  child: Icon(icon, size: 19, color: AppColors.primary),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: const TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 11,
-                          color: AppColors.muted,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
                   ),
                 ),
                 const Icon(

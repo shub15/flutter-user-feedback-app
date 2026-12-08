@@ -10,7 +10,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('echo'), findsOneWidget);
-    expect(find.text('Opening your feedback vault…'), findsOneWidget);
+    expect(find.text('Opening the vault…'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
   });
 }

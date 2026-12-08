@@ -38,34 +38,27 @@ class MediaDropZone extends StatelessWidget {
               vertical: compact ? 18 : 30,
             ),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.7),
-              borderRadius: BorderRadius.circular(22),
+              color: AppColors.fieldFill,
+              borderRadius: BorderRadius.circular(20),
             ),
             child: Column(
               children: <Widget>[
                 Container(
-                  width: compact ? 40 : 52,
-                  height: compact ? 40 : 52,
+                  width: compact ? 40 : 50,
+                  height: compact ? 40 : 50,
                   decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.25),
-                        blurRadius: 18,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
                     Icons.add_photo_alternate_rounded,
                     color: Colors.white,
-                    size: compact ? 20 : 25,
+                    size: compact ? 20 : 24,
                   ),
                 ),
                 SizedBox(height: compact ? 10 : 14),
                 Text(
-                  compact ? 'Add another file' : 'Add screenshots or a video',
+                  compact ? 'Add more' : 'Add photos or video',
                   style: text.titleSmall?.copyWith(
                     fontSize: compact ? 13 : 15,
                     fontWeight: FontWeight.w700,
@@ -73,72 +66,17 @@ class MediaDropZone extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  compact
-                      ? '$remaining slots left'
-                      : 'Drop in photos or a screen recording (up to 6 files)',
+                  compact ? '$remaining left' : 'Up to $remaining files',
                   textAlign: TextAlign.center,
                   style: text.bodySmall?.copyWith(
                     fontSize: 12,
                     color: AppColors.muted,
                   ),
                 ),
-                if (!compact) ...<Widget>[
-                  const SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      _FormatPill(icon: Icons.image_outlined, label: 'Photos'),
-                      const SizedBox(width: 8),
-                      _FormatPill(
-                        icon: Icons.videocam_outlined,
-                        label: 'Videos',
-                      ),
-                      const SizedBox(width: 8),
-                      _FormatPill(
-                        icon: Icons.camera_alt_outlined,
-                        label: 'Camera',
-                      ),
-                    ],
-                  ),
-                ],
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _FormatPill extends StatelessWidget {
-  const _FormatPill({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.fieldFill,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        children: <Widget>[
-          Icon(icon, size: 13, color: AppColors.muted),
-          const SizedBox(width: 5),
-          Text(
-            label,
-            style: const TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-              color: AppColors.muted,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -164,15 +102,7 @@ class MediaThumbnail extends StatelessWidget {
         fit: StackFit.expand,
         children: <Widget>[
           if (media.kind.isVideo)
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: <Color>[Color(0xFF1E1B4B), Color(0xFF0F172A)],
-                ),
-              ),
-            )
+            Container(color: AppColors.navy)
           else
             Image.file(
               File(media.path),
@@ -187,20 +117,12 @@ class MediaThumbnail extends StatelessWidget {
                 ),
               ),
             ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: <Color>[
-                    Colors.transparent,
-                    Colors.black.withValues(alpha: 0.68),
-                  ],
-                  stops: const <double>[0.45, 1],
-                ),
-              ),
-            ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 52,
+            child: ColoredBox(color: Colors.black.withValues(alpha: 0.55)),
           ),
           if (media.kind.isVideo)
             const Center(
@@ -220,41 +142,6 @@ class MediaThumbnail extends StatelessWidget {
                 ),
               ),
             ),
-          Positioned(
-            left: 10,
-            top: 10,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.45),
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    media.kind.isVideo
-                        ? Icons.videocam_rounded
-                        : Icons.image_rounded,
-                    size: 11,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    media.kind.isVideo ? 'VIDEO' : 'IMAGE',
-                    style: const TextStyle(
-                      fontFamily: 'Manrope',
-                      color: Colors.white,
-                      fontSize: 8.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
           Positioned(
             left: 11,
             right: 44,

@@ -4,16 +4,10 @@ import '../../core/app_colors.dart';
 
 /// The Echo "sound wave" mark, used on the login and splash screens.
 class BrandMark extends StatelessWidget {
-  const BrandMark({
-    super.key,
-    this.size = 52,
-    this.dark = true,
-    this.showShadow = true,
-  });
+  const BrandMark({super.key, this.size = 52, this.dark = true});
 
   final double size;
   final bool dark;
-  final bool showShadow;
 
   @override
   Widget build(BuildContext context) {
@@ -21,26 +15,16 @@ class BrandMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(size * 0.3),
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(size * 0.28),
         border: Border.all(
-          color: dark ? Colors.white.withValues(alpha: 0.18) : Colors.white,
-          width: 1.2,
+          color: dark ? Colors.white.withValues(alpha: 0.12) : AppColors.border,
         ),
-        boxShadow: showShadow
-            ? <BoxShadow>[
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.32),
-                  blurRadius: size * 0.5,
-                  offset: Offset(0, size * 0.2),
-                ),
-              ]
-            : null,
       ),
       child: CustomPaint(
         painter: _WaveMarkPainter(
           color: Colors.white,
-          dotColor: const Color(0xFFBEF264),
+          dotColor: AppColors.accentSoft,
         ),
       ),
     );

@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,8 +16,8 @@ Future<void> showExportDialog(BuildContext context, Owner owner) {
     context: context,
     barrierDismissible: false,
     barrierLabel: 'Export feedback',
-    barrierColor: AppColors.ink.withValues(alpha: 0.62),
-    transitionDuration: const Duration(milliseconds: 320),
+    barrierColor: AppColors.ink.withValues(alpha: 0.56),
+    transitionDuration: const Duration(milliseconds: 280),
     pageBuilder: (_, _, _) => ExportDialog(owner: owner),
     transitionBuilder: (_, Animation<double> animation, _, Widget child) {
       final CurvedAnimation curved = CurvedAnimation(
@@ -28,7 +27,7 @@ Future<void> showExportDialog(BuildContext context, Owner owner) {
       return FadeTransition(
         opacity: curved,
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.94, end: 1).animate(curved),
+          scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
           child: child,
         ),
       );
@@ -84,23 +83,14 @@ class _ExportDialogState extends State<ExportDialog> {
                     maxHeight: MediaQuery.sizeOf(context).height * 0.85,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(color: const Color(0xFFEFF1F7)),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: AppColors.ink.withValues(alpha: 0.22),
-                        blurRadius: 60,
-                        offset: const Offset(0, 24),
-                      ),
-                    ],
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(26),
+                    padding: const EdgeInsets.all(24),
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 300),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeIn,
+                      duration: const Duration(milliseconds: 240),
                       child: _content(context, state),
                     ),
                   ),
@@ -133,110 +123,41 @@ class _ExportDialogState extends State<ExportDialog> {
     return Column(
       key: const ValueKey<String>('progress'),
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Center(
-          child:
-              Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEEF0FF),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFFE0E4FF)),
-                    ),
-                    child: const Icon(
-                      Icons.fingerprint_rounded,
-                      color: AppColors.primary,
-                      size: 37,
-                    ),
-                  )
-                  .animate(onPlay: (AnimationController c) => c.repeat())
-                  .scale(
-                    begin: const Offset(1, 1),
-                    end: const Offset(1.06, 1.06),
-                    duration: 1200.ms,
-                    curve: Curves.easeInOut,
-                  )
-                  .then()
-                  .scale(
-                    begin: const Offset(1.06, 1.06),
-                    end: const Offset(1, 1),
-                    duration: 1200.ms,
-                    curve: Curves.easeInOut,
-                  ),
-        ),
-        const SizedBox(height: 18),
-        Center(
-          child: Text(
-            exporting ? 'Building your CSV' : 'Confirm it’s you',
-            textAlign: TextAlign.center,
-            style: text.headlineSmall?.copyWith(fontSize: 21),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            exporting
-                ? 'Writing ${state.count} ${state.count == 1 ? 'report' : 'reports'} '
-                      'to Downloads. This only takes a moment.'
-                : 'Unlock the feedback vault with biometrics or your device '
-                      'PIN before the export begins.',
-            textAlign: TextAlign.center,
-            style: text.bodySmall?.copyWith(
-              color: AppColors.muted,
-              height: 1.5,
+          child: Container(
+            width: 64,
+            height: 64,
+            decoration: const BoxDecoration(
+              color: AppColors.primarySoft,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.fingerprint_rounded,
+              color: AppColors.primary,
+              size: 32,
             ),
           ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          exporting ? 'Exporting' : 'Confirm it’s you',
+          textAlign: TextAlign.center,
+          style: text.headlineSmall?.copyWith(fontSize: 20),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          exporting
+              ? 'Writing ${state.count} ${state.count == 1 ? 'report' : 'reports'} to Downloads.'
+              : 'Unlock with biometrics or your device PIN.',
+          textAlign: TextAlign.center,
+          style: text.bodySmall?.copyWith(color: AppColors.muted, height: 1.5),
         ),
         const SizedBox(height: 22),
         ClipRRect(
           borderRadius: BorderRadius.circular(99),
-          child: const LinearProgressIndicator(minHeight: 5),
-        ),
-        const SizedBox(height: 24),
-        _StageRow(
-          icon: Icons.verified_user_outlined,
-          title: 'Identity verified',
-          done: exporting,
-          active: !exporting,
-        ),
-        _StageRow(
-          icon: Icons.table_chart_outlined,
-          title: 'CSV generated',
-          done: false,
-          active: exporting,
-        ),
-        _StageRow(
-          icon: Icons.download_done_rounded,
-          title: 'Saved to Downloads',
-          done: false,
-          active: false,
-          isLast: true,
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.fieldFill,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Row(
-            children: <Widget>[
-              const Icon(
-                Icons.lock_outline_rounded,
-                size: 16,
-                color: AppColors.muted,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'The export is scoped to your account only.',
-                  style: text.bodySmall?.copyWith(fontSize: 11.5),
-                ),
-              ),
-            ],
-          ),
+          child: const LinearProgressIndicator(minHeight: 4),
         ),
       ],
     );
@@ -253,44 +174,35 @@ class _ExportDialogState extends State<ExportDialog> {
       children: <Widget>[
         Center(
           child: Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
+            width: 64,
+            height: 64,
+            decoration: const BoxDecoration(
+              color: AppColors.accentSoft,
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFFA7F3D0)),
             ),
             child: const Icon(
-              Icons.download_done_rounded,
+              Icons.check_rounded,
               color: AppColors.success,
-              size: 36,
+              size: 32,
             ),
           ),
         ),
         const SizedBox(height: 18),
-        Center(
-          child: Text(
-            'Export complete',
-            style: text.headlineSmall?.copyWith(fontSize: 22),
-          ),
+        Text(
+          'Export complete',
+          textAlign: TextAlign.center,
+          style: text.headlineSmall?.copyWith(fontSize: 20),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            '${state.count} ${state.count == 1 ? 'report' : 'reports'} '
-            'saved as a CSV in your Downloads folder.',
-            textAlign: TextAlign.center,
-            style: text.bodySmall?.copyWith(
-              color: AppColors.muted,
-              height: 1.5,
-            ),
-          ),
+        const SizedBox(height: 6),
+        Text(
+          'CSV saved to Downloads.',
+          textAlign: TextAlign.center,
+          style: text.bodySmall?.copyWith(color: AppColors.muted),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         AppCard(
           padding: const EdgeInsets.all(14),
-          borderRadius: 16,
-          boxShadow: const <BoxShadow>[],
+          borderRadius: 14,
           color: AppColors.fieldFill,
           borderColor: AppColors.border,
           child: Row(
@@ -298,7 +210,7 @@ class _ExportDialogState extends State<ExportDialog> {
               const Icon(
                 Icons.folder_open_rounded,
                 color: AppColors.primary,
-                size: 21,
+                size: 20,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -311,7 +223,7 @@ class _ExportDialogState extends State<ExportDialog> {
                       overflow: TextOverflow.ellipsis,
                       style: text.labelLarge?.copyWith(fontSize: 12.5),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 2),
                     Text(
                       result?.relativePath ?? 'Download/UserFeedback/Exports',
                       maxLines: 2,
@@ -321,7 +233,6 @@ class _ExportDialogState extends State<ExportDialog> {
                   ],
                 ),
               ),
-              const SizedBox(width: 4),
               IconButton(
                 tooltip: 'Copy path',
                 onPressed: result == null
@@ -331,7 +242,7 @@ class _ExportDialogState extends State<ExportDialog> {
                           ClipboardData(text: result.relativePath),
                         );
                         if (!context.mounted) return;
-                        showAppSnackBar(context, 'Export path copied.');
+                        showAppSnackBar(context, 'Path copied.');
                       },
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 color: AppColors.muted,
@@ -339,13 +250,8 @@ class _ExportDialogState extends State<ExportDialog> {
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        PrimaryButton(
-          label: 'Done',
-          icon: Icons.check_rounded,
-          onPressed: _close,
-          height: 52,
-        ),
+        const SizedBox(height: 18),
+        PrimaryButton(label: 'Done', onPressed: _close, height: 50),
       ],
     );
   }
@@ -361,45 +267,38 @@ class _ExportDialogState extends State<ExportDialog> {
       children: <Widget>[
         Center(
           child: Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
+            width: 64,
+            height: 64,
+            decoration: const BoxDecoration(
               color: AppColors.dangerSoft,
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFFFECACA)),
             ),
             child: const Icon(
               Icons.lock_person_outlined,
               color: AppColors.danger,
-              size: 35,
+              size: 30,
             ),
           ),
         ),
         const SizedBox(height: 18),
-        Center(
-          child: Text(
-            'Export paused',
-            style: text.headlineSmall?.copyWith(fontSize: 22),
-          ),
+        Text(
+          'Export paused',
+          textAlign: TextAlign.center,
+          style: text.headlineSmall?.copyWith(fontSize: 20),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            state.errorMessage ??
-                'The export could not be completed. Please try again.',
-            textAlign: TextAlign.center,
-            style: text.bodySmall?.copyWith(
-              color: AppColors.muted,
-              height: 1.55,
-            ),
-          ),
+        const SizedBox(height: 6),
+        Text(
+          state.errorMessage ??
+              'The export could not be completed. Please try again.',
+          textAlign: TextAlign.center,
+          style: text.bodySmall?.copyWith(color: AppColors.muted, height: 1.5),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 22),
         if (canRetry) ...<Widget>[
           PrimaryButton(
             label: 'Try again',
             icon: Icons.fingerprint_rounded,
-            height: 52,
+            height: 50,
             onPressed: () {
               context.read<ExportBloc>().add(
                 ExportRequested(owner: widget.owner),
@@ -408,76 +307,7 @@ class _ExportDialogState extends State<ExportDialog> {
           ),
           const SizedBox(height: 10),
         ],
-        SoftButton(label: 'Close', onPressed: _close, expand: true, height: 50),
-      ],
-    );
-  }
-}
-
-class _StageRow extends StatelessWidget {
-  const _StageRow({
-    required this.icon,
-    required this.title,
-    required this.done,
-    required this.active,
-    this.isLast = false,
-  });
-
-  final IconData icon;
-  final String title;
-  final bool done;
-  final bool active;
-  final bool isLast;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color color = done
-        ? AppColors.success
-        : active
-        ? AppColors.primary
-        : const Color(0xFFB6BCCF);
-
-    return Column(
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: done
-                    ? const Color(0xFFECFDF5)
-                    : active
-                    ? const Color(0xFFEEF0FF)
-                    : AppColors.fieldFill,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                done ? Icons.check_rounded : icon,
-                size: 16,
-                color: color,
-              ),
-            ),
-            const SizedBox(width: 11),
-            Text(
-              title,
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: done || active ? AppColors.inkSoft : AppColors.muted,
-              ),
-            ),
-          ],
-        ),
-        if (!isLast)
-          Padding(
-            padding: const EdgeInsets.only(left: 15.5, top: 3, bottom: 3),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Container(width: 1.5, height: 10, color: AppColors.border),
-            ),
-          ),
+        SoftButton(label: 'Close', onPressed: _close, expand: true, height: 48),
       ],
     );
   }

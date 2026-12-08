@@ -19,7 +19,7 @@ class OwnerAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget fallback = Container(
-      decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
+      color: AppColors.primary,
       alignment: Alignment.center,
       child: Text(
         owner.initials,
@@ -38,16 +38,9 @@ class OwnerAvatar extends StatelessWidget {
       height: size,
       padding: showBorder ? const EdgeInsets.all(2) : EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         shape: BoxShape.circle,
-        border: showBorder ? Border.all(color: Colors.white) : null,
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: AppColors.ink.withValues(alpha: 0.10),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: showBorder ? Border.all(color: AppColors.border) : null,
       ),
       child: ClipOval(
         child: photoUrl == null || photoUrl.isEmpty

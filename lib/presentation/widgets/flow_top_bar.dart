@@ -85,27 +85,14 @@ class OwnerTopBar extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 3),
-                Row(
-                  children: <Widget>[
-                    Container(
-                      width: 5,
-                      height: 5,
-                      decoration: const BoxDecoration(
-                        color: AppColors.accent,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      owner.isDemo ? 'PREVIEW SESSION' : 'OWNER SESSION',
-                      style: text.labelSmall?.copyWith(
-                        color: AppColors.muted,
-                        fontSize: 9.5,
-                        letterSpacing: 0.9,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+                Text(
+                  owner.isDemo ? 'Preview' : 'Owner',
+                  style: text.labelSmall?.copyWith(
+                    color: AppColors.muted,
+                    fontSize: 10,
+                    letterSpacing: 0.2,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
@@ -131,10 +118,10 @@ class _OwnerMenu extends StatelessWidget {
       color: Colors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         side: const BorderSide(color: AppColors.border),
       ),
-      elevation: 12,
+      elevation: 8,
       onSelected: (String value) {
         if (value == 'export') onExport();
         if (value == 'sign-out') onSignOut();

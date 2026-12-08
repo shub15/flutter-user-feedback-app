@@ -110,8 +110,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
             ),
           ),
           content: Text(
-            'Collected feedback stays safely on this device. You will need '
-            'to sign in again to continue collecting or exporting.',
+            'Saved feedback stays on this device. You will need to sign in '
+            'again to continue.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Manrope',
@@ -177,11 +177,9 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
           onSignOut: () => _signOut(owner),
         ),
         step: 1,
-        stepLabel: 'Respondent details',
-        title: 'Who’s sharing feedback?',
-        subtitle:
-            'A few details help us follow up on this report. '
-            'Everything is stored locally on this device.',
+        stepLabel: 'Details',
+        title: 'Your details',
+        subtitle: 'Stored on this device.',
         bottom: PrimaryButton(
           label: 'Continue',
           icon: Icons.arrow_forward_rounded,
@@ -198,8 +196,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                       children: <Widget>[
                         AppTextField(
                           controller: _nameController,
-                          label: 'FULL NAME',
-                          hint: 'e.g. Aarav Mehta',
+                          label: 'NAME',
+                          hint: 'Aarav Mehta',
                           prefixIcon: Icons.person_outline_rounded,
                           textCapitalization: TextCapitalization.words,
                           textInputAction: TextInputAction.next,
@@ -209,8 +207,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                         const SizedBox(height: 20),
                         AppTextField(
                           controller: _emailController,
-                          label: 'EMAIL ADDRESS',
-                          hint: 'e.g. aarav@company.com',
+                          label: 'EMAIL',
+                          hint: 'aarav@company.com',
                           prefixIcon: Icons.alternate_email_rounded,
                           keyboardType: TextInputType.emailAddress,
                           textInputAction: TextInputAction.next,
@@ -220,8 +218,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                         const SizedBox(height: 20),
                         AppTextField(
                           controller: _contactController,
-                          label: 'CONTACT NUMBER',
-                          hint: 'e.g. +91 98765 43210',
+                          label: 'CONTACT',
+                          hint: '+91 98765 43210',
                           prefixIcon: Icons.phone_outlined,
                           keyboardType: TextInputType.phone,
                           textInputAction: TextInputAction.done,
@@ -229,25 +227,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             AutofillHints.telephoneNumber,
                           ],
                           validator: Validators.contact,
-                        ),
-                        const SizedBox(height: 18),
-                        Row(
-                          children: <Widget>[
-                            const Icon(
-                              Icons.shield_outlined,
-                              size: 15,
-                              color: AppColors.muted,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                'Stored on this device only. Never shared '
-                                'without an owner-approved export.',
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(fontSize: 11.5),
-                              ),
-                            ),
-                          ],
                         ),
                       ],
                     ),
