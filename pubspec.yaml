@@ -1,0 +1,68 @@
+name: user_feedback
+description: "Echo Feedback - a secure, owner-only feedback collection app."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  material_ui: ^1.12.0
+  cupertino_icons: ^1.0.8
+  flutter_animate: ^4.5.2
+  font_awesome_flutter: ^11.0.0
+
+  # State management
+  flutter_bloc: ^9.1.2
+  equatable: ^3.0.0
+
+  # Dependency injection
+  get_it: ^9.3.0
+
+  # Local persistence
+  sqflite: ^2.4.6
+  sqflite_common_ffi: ^2.4.7
+  path: ^1.9.1
+  path_provider: ^2.1.6
+
+  # Authentication
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  google_sign_in: ^7.2.0
+
+  # Device / media / security
+  image_picker: ^1.2.4
+  local_auth: ^3.0.2
+  device_info_plus: ^13.3.0
+  mime: ^2.1.0
+
+  # Export
+  csv: ^8.0.2
+  intl: ^0.20.3
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-400.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800
